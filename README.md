@@ -6,7 +6,7 @@ A backend that subscribes to contract events and adds up balances works on the f
 
 This one keeps Postgres equal to the contracts. The part to look at is [`test/property.test.ts`](test/property.test.ts): it makes up random histories of transfers, stakes, reorgs, crashes and bad RPC answers on a real Hardhat node, then compares the database with a full re-index and with what the contracts themselves return. [`docs/failures.md`](docs/failures.md) lists each way this goes wrong and the test that covers it.
 
-It's a demo project. The token and the staking vault are made up, nothing is deployed, and the contracts haven't been audited.
+It's a personal project. The token and the staking vault are made up, nothing is deployed, and the contracts haven't been audited.
 
 ## How a step works
 
