@@ -1,0 +1,32 @@
+groups:
+  - name: chain-event-indexer
+    rules:
+      - alert: IndexerSilent
+        expr: indexer_silence_seconds > 60
+        for: 1m
+        labels: { severity: page }
+        annotations:
+          summary: The writer hasn't committed for a minute. Lag looks fine because nobody is updating it.
+          runbook: docs/runbook.md#nothing-is-being-written
+      - alert: IndexerBehind
+        expr: indexer_lag_blocks > 20
+        for: 5m
+        labels: { severity: page }
+        annotations:
+          summary: More than 20 blocks behind the head for five minutes.
+          runbook: docs/runbook.md#lag-is-growing
+      - alert: NodeHeadOld
+        # Tuned for a 12 second chain.
+        expr: indexer_head_age_seconds > 180
+        for: 2m
+        labels: { severity: ticket }
+        annotations:
+          summary: The node's newest block is three minutes old. We are in step with a node that isn't.
+          runbook: docs/runbook.md#lag-is-growing
+      - alert: RpcErrors
+        expr: sum by (endpoint) (rate(indexer_rpc_errors_total[5m])) > 0.2
+        for: 10m
+        labels: { severity: ticket }
+        annotations:
+          summary: '{{ $labels.endpoint }} keeps failing. Failover is hiding it for now.'
+          runbook: docs/runbook.md#lag-is-growing
