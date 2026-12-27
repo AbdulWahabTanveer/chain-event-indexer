@@ -1,0 +1,13 @@
+# A real Postgres on the port the tests and .env.example expect:
+#   docker compose up -d --wait
+#   TEST_DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5546/postgres npm test
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment: { POSTGRES_PASSWORD: postgres }
+    ports: ['127.0.0.1:5546:5432']
+    tmpfs: /var/lib/postgresql
+    healthcheck:
+      test: pg_isready -U postgres
+      interval: 1s
+      retries: 30
