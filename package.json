@@ -1,0 +1,45 @@
+{
+  "name": "chain-event-indexer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Keeps a Postgres database in step with an EVM contract, through reorgs, crashes and bad RPC nodes.",
+  "license": "MIT",
+  "author": "Abdul Wahab Tanveer",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "fastify": "^5.12.10",
+    "pg": "^8.23.1",
+    "pino": "^10.4.0",
+    "prom-client": "^15.1.3",
+    "viem": "^2.58.15"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@electric-sql/pglite-socket": "^0.3.5",
+    "@openzeppelin/contracts": "^5.6.1",
+    "@types/node": "^24.19.5",
+    "@types/pg": "^8.23.1",
+    "eslint": "^10.17.0",
+    "fast-check": "^5.0.1",
+    "forge-std": "github:foundry-rs/forge-std#v1.18.0",
+    "hardhat": "^3.25.0",
+    "prettier": "^3.10.3",
+    "prettier-plugin-solidity": "^2.5.0",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.77.0"
+  },
+  "scripts": {
+    "local": "hardhat build --quiet && node dev/local.ts",
+    "start": "node --env-file-if-exists=.env src/main.ts start",
+    "cli": "node --env-file-if-exists=.env src/main.ts",
+    "build": "hardhat build",
+    "lint": "eslint . && prettier --check .",
+    "typecheck": "tsc",
+    "test": "npm run test:contracts && npm run test:app",
+    "test:contracts": "hardhat test solidity",
+    "test:app": "hardhat build --quiet && node --test --test-concurrency=1 \"test/*.test.ts\""
+  }
+}
