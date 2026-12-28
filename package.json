@@ -28,7 +28,7 @@
     "hardhat": "^3.25.0",
     "prettier": "^3.10.3",
     "prettier-plugin-solidity": "^2.5.0",
-    "typescript": "~6.0",
+    "typescript": "~7.1",
     "typescript-eslint": "^8.77.0"
   },
   "scripts": {
